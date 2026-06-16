@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+mock_documents/*.png
+mock_documents/*.jpg
+*.egg-info/

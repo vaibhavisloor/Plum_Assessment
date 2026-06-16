@@ -1,0 +1,1802 @@
+{
+  "summary": "12/12 passed",
+  "cases": [
+    {
+      "case_id": "TC001",
+      "passed": true,
+      "expected_decision": null,
+      "got_decision": null,
+      "approved_amount": 0.0,
+      "confidence": 0.95,
+      "member_message": "For a consultation claim we need a doctor's prescription, a hospital bill. You uploaded 2\u00d7 a doctor's prescription. Please also upload a hospital bill.",
+      "trace": [
+        {
+          "stage": "INTAKE",
+          "status": "PASSED",
+          "summary": "Received CONSULTATION claim for member EMP001, \u20b91500, 2 document(s)",
+          "reason_codes": [],
+          "details": {
+            "member_id": "EMP001",
+            "category": "CONSULTATION",
+            "claimed_amount": 1500.0,
+            "documents": [
+              "F001",
+              "F002"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "DOCUMENT_VERIFICATION",
+          "status": "FAILED",
+          "summary": "Missing required document(s): a hospital bill",
+          "reason_codes": [
+            "WRONG_DOCUMENT_TYPE",
+            "MISSING_REQUIRED_DOCUMENT"
+          ],
+          "details": {
+            "required": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ],
+            "uploaded": [
+              "PRESCRIPTION",
+              "PRESCRIPTION"
+            ],
+            "missing": [
+              "HOSPITAL_BILL"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        }
+      ]
+    },
+    {
+      "case_id": "TC002",
+      "passed": true,
+      "expected_decision": null,
+      "got_decision": null,
+      "approved_amount": 0.0,
+      "confidence": 0.95,
+      "member_message": "We couldn't read your a pharmacy bill (blurry_bill.jpg). The image is too blurry or low-quality to process. Please re-upload a clear photo or scan of that document \u2014 the rest of your claim is fine.",
+      "trace": [
+        {
+          "stage": "INTAKE",
+          "status": "PASSED",
+          "summary": "Received PHARMACY claim for member EMP004, \u20b9800, 2 document(s)",
+          "reason_codes": [],
+          "details": {
+            "member_id": "EMP004",
+            "category": "PHARMACY",
+            "claimed_amount": 800.0,
+            "documents": [
+              "F003",
+              "F004"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "DOCUMENT_VERIFICATION",
+          "status": "FAILED",
+          "summary": "Document unreadable: a pharmacy bill",
+          "reason_codes": [
+            "DOCUMENT_UNREADABLE"
+          ],
+          "details": {
+            "unreadable_files": [
+              "blurry_bill.jpg"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        }
+      ]
+    },
+    {
+      "case_id": "TC003",
+      "passed": true,
+      "expected_decision": null,
+      "got_decision": null,
+      "approved_amount": 0.0,
+      "confidence": 0.95,
+      "member_message": "The name on your a hospital bill ('Arjun Mehta') doesn't match the member on this claim (Rajesh Kumar). All documents must be for the patient named on the policy. Please check and re-upload the correct document.",
+      "trace": [
+        {
+          "stage": "INTAKE",
+          "status": "PASSED",
+          "summary": "Received CONSULTATION claim for member EMP001, \u20b91500, 2 document(s)",
+          "reason_codes": [],
+          "details": {
+            "member_id": "EMP001",
+            "category": "CONSULTATION",
+            "claimed_amount": 1500.0,
+            "documents": [
+              "F005",
+              "F006"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "DOCUMENT_VERIFICATION",
+          "status": "FAILED",
+          "summary": "Patient 'Arjun Mehta' does not match member Rajesh Kumar",
+          "reason_codes": [
+            "PATIENT_MISMATCH"
+          ],
+          "details": {
+            "document_patient": "Arjun Mehta",
+            "member_name": "Rajesh Kumar",
+            "document": "HOSPITAL_BILL"
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        }
+      ]
+    },
+    {
+      "case_id": "TC004",
+      "passed": true,
+      "expected_decision": "APPROVED",
+      "got_decision": "APPROVED",
+      "approved_amount": 1350.0,
+      "confidence": 0.95,
+      "member_message": "Approved for \u20b91350.",
+      "trace": [
+        {
+          "stage": "INTAKE",
+          "status": "PASSED",
+          "summary": "Received CONSULTATION claim for member EMP001, \u20b91500, 2 document(s)",
+          "reason_codes": [],
+          "details": {
+            "member_id": "EMP001",
+            "category": "CONSULTATION",
+            "claimed_amount": 1500.0,
+            "documents": [
+              "F007",
+              "F008"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "DOCUMENT_VERIFICATION",
+          "status": "PASSED",
+          "summary": "All required documents present (a doctor's prescription, a hospital bill), readable, and for the same patient",
+          "reason_codes": [],
+          "details": {
+            "required": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ],
+            "uploaded": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "EXTRACTION",
+          "status": "PASSED",
+          "summary": "Extracted 2 document(s) via pre-extracted content; lowest field confidence 1.00",
+          "reason_codes": [],
+          "details": {
+            "source": "pre-extracted content",
+            "documents": [
+              {
+                "type": "PRESCRIPTION",
+                "patient": "Rajesh Kumar",
+                "total": 0.0,
+                "confidence": 1.0,
+                "unreadable": false
+              },
+              {
+                "type": "HOSPITAL_BILL",
+                "patient": "Rajesh Kumar",
+                "total": 1500.0,
+                "confidence": 1.0,
+                "unreadable": false
+              }
+            ]
+          },
+          "confidence_delta": -0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Submission sanity passed (\u20b91500 \u2265 \u20b9500 minimum)",
+          "reason_codes": [],
+          "details": {
+            "claimed_amount": 1500.0,
+            "minimum_claim_amount": 500.0,
+            "deadline_days": 30
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No condition-specific waiting period applies",
+          "reason_codes": [],
+          "details": {
+            "member_join_date": "2024-04-01",
+            "treatment_date": "2024-11-01",
+            "matched_condition": null,
+            "waiting_period_days": 30,
+            "eligible_from": "2024-05-01"
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No whole-claim exclusion matched",
+          "reason_codes": [],
+          "details": {
+            "matched_exclusion": null,
+            "scanned_keywords": [
+              "obesity",
+              "infertility",
+              "cosmetic",
+              "substance abuse",
+              "experimental",
+              "supplements",
+              "self-inflicted"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No pre-authorisation required for this claim",
+          "reason_codes": [],
+          "details": {
+            "threshold": 0.0,
+            "trigger_test": null,
+            "claimed_amount": 1500.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "All 3 line items covered",
+          "reason_codes": [],
+          "details": {
+            "covered_subtotal": 1500.0,
+            "line_items": [
+              {
+                "description": "Consultation Fee",
+                "claimed_amount": 1000.0,
+                "approved_amount": 1000.0,
+                "covered": true,
+                "reason_code": null,
+                "reason": ""
+              },
+              {
+                "description": "CBC Test",
+                "claimed_amount": 300.0,
+                "approved_amount": 300.0,
+                "covered": true,
+                "reason_code": null,
+                "reason": ""
+              },
+              {
+                "description": "Dengue NS1 Test",
+                "claimed_amount": 200.0,
+                "approved_amount": 200.0,
+                "covered": true,
+                "reason_code": null,
+                "reason": ""
+              }
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Within applicable limit (\u20b91500 \u2264 \u20b95000)",
+          "reason_codes": [],
+          "details": {
+            "governing_cap": 5000.0,
+            "per_claim_limit": 5000.0,
+            "covered_subtotal": 1500.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Payable after discount/co-pay: \u20b91350",
+          "reason_codes": [
+            "COPAY_APPLIED"
+          ],
+          "details": {
+            "is_network_hospital": false,
+            "discount_percent": 20.0,
+            "copay_percent": 10.0,
+            "calculation_steps": [
+              "Eligible amount: \u20b91500",
+              "Network discount: not applicable (non-network or 0%)",
+              "Co-pay 10%: \u20b91500 \u2192 \u20b91350"
+            ],
+            "final_amount": 1350.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "FRAUD_CHECK",
+          "status": "PASSED",
+          "summary": "No fraud signals; within all claim-frequency and value thresholds",
+          "reason_codes": [],
+          "details": {
+            "same_day_count": 1,
+            "same_day_limit": 2,
+            "monthly_count": 1,
+            "monthly_limit": 6,
+            "claimed_amount": 1500.0,
+            "high_value_threshold": 25000.0,
+            "signals": []
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        }
+      ]
+    },
+    {
+      "case_id": "TC005",
+      "passed": true,
+      "expected_decision": "REJECTED",
+      "got_decision": "REJECTED",
+      "approved_amount": 0.0,
+      "confidence": 0.95,
+      "member_message": "This claim falls within the waiting period for diabetes. You will be eligible for diabetes-related claims from 2024-11-30.",
+      "trace": [
+        {
+          "stage": "INTAKE",
+          "status": "PASSED",
+          "summary": "Received CONSULTATION claim for member EMP005, \u20b93000, 2 document(s)",
+          "reason_codes": [],
+          "details": {
+            "member_id": "EMP005",
+            "category": "CONSULTATION",
+            "claimed_amount": 3000.0,
+            "documents": [
+              "F009",
+              "F010"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "DOCUMENT_VERIFICATION",
+          "status": "PASSED",
+          "summary": "All required documents present (a doctor's prescription, a hospital bill), readable, and for the same patient",
+          "reason_codes": [],
+          "details": {
+            "required": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ],
+            "uploaded": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "EXTRACTION",
+          "status": "PASSED",
+          "summary": "Extracted 2 document(s) via pre-extracted content; lowest field confidence 1.00",
+          "reason_codes": [],
+          "details": {
+            "source": "pre-extracted content",
+            "documents": [
+              {
+                "type": "PRESCRIPTION",
+                "patient": "Vikram Joshi",
+                "total": 0.0,
+                "confidence": 1.0,
+                "unreadable": false
+              },
+              {
+                "type": "HOSPITAL_BILL",
+                "patient": "Vikram Joshi",
+                "total": 3000.0,
+                "confidence": 1.0,
+                "unreadable": false
+              }
+            ]
+          },
+          "confidence_delta": -0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Submission sanity passed (\u20b93000 \u2265 \u20b9500 minimum)",
+          "reason_codes": [],
+          "details": {
+            "claimed_amount": 3000.0,
+            "minimum_claim_amount": 500.0,
+            "deadline_days": 30
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "FAILED",
+          "summary": "Diabetes waiting period not met \u2014 treated 2024-10-15, eligible from 2024-11-30",
+          "reason_codes": [
+            "WAITING_PERIOD"
+          ],
+          "details": {
+            "member_join_date": "2024-09-01",
+            "treatment_date": "2024-10-15",
+            "matched_condition": "diabetes",
+            "waiting_period_days": 90,
+            "eligible_from": "2024-11-30"
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "FRAUD_CHECK",
+          "status": "PASSED",
+          "summary": "No fraud signals; within all claim-frequency and value thresholds",
+          "reason_codes": [],
+          "details": {
+            "same_day_count": 1,
+            "same_day_limit": 2,
+            "monthly_count": 1,
+            "monthly_limit": 6,
+            "claimed_amount": 3000.0,
+            "high_value_threshold": 25000.0,
+            "signals": []
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        }
+      ]
+    },
+    {
+      "case_id": "TC006",
+      "passed": true,
+      "expected_decision": "PARTIAL",
+      "got_decision": "PARTIAL",
+      "approved_amount": 8000.0,
+      "confidence": 0.95,
+      "member_message": "Partially approved for \u20b98000. The following item(s) were not covered: Teeth Whitening.",
+      "trace": [
+        {
+          "stage": "INTAKE",
+          "status": "PASSED",
+          "summary": "Received DENTAL claim for member EMP002, \u20b912000, 1 document(s)",
+          "reason_codes": [],
+          "details": {
+            "member_id": "EMP002",
+            "category": "DENTAL",
+            "claimed_amount": 12000.0,
+            "documents": [
+              "F011"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "DOCUMENT_VERIFICATION",
+          "status": "PASSED",
+          "summary": "All required documents present (a hospital bill), readable, and for the same patient",
+          "reason_codes": [],
+          "details": {
+            "required": [
+              "HOSPITAL_BILL"
+            ],
+            "uploaded": [
+              "HOSPITAL_BILL"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "EXTRACTION",
+          "status": "PASSED",
+          "summary": "Extracted 1 document(s) via pre-extracted content; lowest field confidence 1.00",
+          "reason_codes": [],
+          "details": {
+            "source": "pre-extracted content",
+            "documents": [
+              {
+                "type": "HOSPITAL_BILL",
+                "patient": "Priya Singh",
+                "total": 12000.0,
+                "confidence": 1.0,
+                "unreadable": false
+              }
+            ]
+          },
+          "confidence_delta": -0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Submission sanity passed (\u20b912000 \u2265 \u20b9500 minimum)",
+          "reason_codes": [],
+          "details": {
+            "claimed_amount": 12000.0,
+            "minimum_claim_amount": 500.0,
+            "deadline_days": 30
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No condition-specific waiting period applies",
+          "reason_codes": [],
+          "details": {
+            "member_join_date": "2024-04-01",
+            "treatment_date": "2024-10-15",
+            "matched_condition": null,
+            "waiting_period_days": 30,
+            "eligible_from": "2024-05-01"
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No whole-claim exclusion matched",
+          "reason_codes": [],
+          "details": {
+            "matched_exclusion": null,
+            "scanned_keywords": [
+              "obesity",
+              "infertility",
+              "cosmetic",
+              "substance abuse",
+              "experimental",
+              "supplements",
+              "self-inflicted"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No pre-authorisation required for this claim",
+          "reason_codes": [],
+          "details": {
+            "threshold": 0.0,
+            "trigger_test": null,
+            "claimed_amount": 12000.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "FLAGGED",
+          "summary": "1 of 2 line items excluded; covered subtotal \u20b98000",
+          "reason_codes": [
+            "EXCLUDED_LINE_ITEM"
+          ],
+          "details": {
+            "covered_subtotal": 8000.0,
+            "line_items": [
+              {
+                "description": "Root Canal Treatment",
+                "claimed_amount": 8000.0,
+                "approved_amount": 8000.0,
+                "covered": true,
+                "reason_code": null,
+                "reason": ""
+              },
+              {
+                "description": "Teeth Whitening",
+                "claimed_amount": 4000.0,
+                "approved_amount": 0.0,
+                "covered": false,
+                "reason_code": "EXCLUDED_LINE_ITEM",
+                "reason": "'Teeth Whitening' is a cosmetic/excluded procedure under this policy"
+              }
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Within applicable limit (\u20b98000 \u2264 \u20b910000)",
+          "reason_codes": [],
+          "details": {
+            "governing_cap": 10000.0,
+            "per_claim_limit": 5000.0,
+            "covered_subtotal": 8000.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Payable after discount/co-pay: \u20b98000",
+          "reason_codes": [],
+          "details": {
+            "is_network_hospital": false,
+            "discount_percent": 0.0,
+            "copay_percent": 0.0,
+            "calculation_steps": [
+              "Eligible amount: \u20b98000",
+              "Network discount: not applicable (non-network or 0%)",
+              "Co-pay: 0%"
+            ],
+            "final_amount": 8000.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "FRAUD_CHECK",
+          "status": "PASSED",
+          "summary": "No fraud signals; within all claim-frequency and value thresholds",
+          "reason_codes": [],
+          "details": {
+            "same_day_count": 1,
+            "same_day_limit": 2,
+            "monthly_count": 1,
+            "monthly_limit": 6,
+            "claimed_amount": 12000.0,
+            "high_value_threshold": 25000.0,
+            "signals": []
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        }
+      ]
+    },
+    {
+      "case_id": "TC007",
+      "passed": true,
+      "expected_decision": "REJECTED",
+      "got_decision": "REJECTED",
+      "approved_amount": 0.0,
+      "confidence": 0.95,
+      "member_message": "This claim required pre-authorisation before treatment and none was obtained. Please obtain pre-authorisation from the insurer and resubmit the claim with the pre-authorisation reference.",
+      "trace": [
+        {
+          "stage": "INTAKE",
+          "status": "PASSED",
+          "summary": "Received DIAGNOSTIC claim for member EMP007, \u20b915000, 3 document(s)",
+          "reason_codes": [],
+          "details": {
+            "member_id": "EMP007",
+            "category": "DIAGNOSTIC",
+            "claimed_amount": 15000.0,
+            "documents": [
+              "F012",
+              "F013",
+              "F014"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "DOCUMENT_VERIFICATION",
+          "status": "PASSED",
+          "summary": "All required documents present (a doctor's prescription, a lab report, a hospital bill), readable, and for the same patient",
+          "reason_codes": [],
+          "details": {
+            "required": [
+              "PRESCRIPTION",
+              "LAB_REPORT",
+              "HOSPITAL_BILL"
+            ],
+            "uploaded": [
+              "PRESCRIPTION",
+              "LAB_REPORT",
+              "HOSPITAL_BILL"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "EXTRACTION",
+          "status": "PASSED",
+          "summary": "Extracted 3 document(s) via pre-extracted content; lowest field confidence 1.00",
+          "reason_codes": [],
+          "details": {
+            "source": "pre-extracted content",
+            "documents": [
+              {
+                "type": "PRESCRIPTION",
+                "patient": "",
+                "total": 0.0,
+                "confidence": 1.0,
+                "unreadable": false
+              },
+              {
+                "type": "LAB_REPORT",
+                "patient": "",
+                "total": 0.0,
+                "confidence": 1.0,
+                "unreadable": false
+              },
+              {
+                "type": "HOSPITAL_BILL",
+                "patient": "",
+                "total": 15000.0,
+                "confidence": 1.0,
+                "unreadable": false
+              }
+            ]
+          },
+          "confidence_delta": -0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Submission sanity passed (\u20b915000 \u2265 \u20b9500 minimum)",
+          "reason_codes": [],
+          "details": {
+            "claimed_amount": 15000.0,
+            "minimum_claim_amount": 500.0,
+            "deadline_days": 30
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No condition-specific waiting period applies",
+          "reason_codes": [],
+          "details": {
+            "member_join_date": "2024-04-01",
+            "treatment_date": "2024-11-02",
+            "matched_condition": null,
+            "waiting_period_days": 30,
+            "eligible_from": "2024-05-01"
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No whole-claim exclusion matched",
+          "reason_codes": [],
+          "details": {
+            "matched_exclusion": null,
+            "scanned_keywords": [
+              "obesity",
+              "infertility",
+              "cosmetic",
+              "substance abuse",
+              "experimental",
+              "supplements",
+              "self-inflicted"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "FAILED",
+          "summary": "MRI above \u20b910000 requires pre-authorisation, none on file",
+          "reason_codes": [
+            "PRE_AUTH_MISSING"
+          ],
+          "details": {
+            "threshold": 10000.0,
+            "trigger_test": "mri",
+            "claimed_amount": 15000.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "FRAUD_CHECK",
+          "status": "PASSED",
+          "summary": "No fraud signals; within all claim-frequency and value thresholds",
+          "reason_codes": [],
+          "details": {
+            "same_day_count": 1,
+            "same_day_limit": 2,
+            "monthly_count": 1,
+            "monthly_limit": 6,
+            "claimed_amount": 15000.0,
+            "high_value_threshold": 25000.0,
+            "signals": []
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        }
+      ]
+    },
+    {
+      "case_id": "TC008",
+      "passed": true,
+      "expected_decision": "REJECTED",
+      "got_decision": "REJECTED",
+      "approved_amount": 0.0,
+      "confidence": 0.95,
+      "member_message": "The claimed amount of \u20b97500 exceeds the per-claim limit of \u20b95000.",
+      "trace": [
+        {
+          "stage": "INTAKE",
+          "status": "PASSED",
+          "summary": "Received CONSULTATION claim for member EMP003, \u20b97500, 2 document(s)",
+          "reason_codes": [],
+          "details": {
+            "member_id": "EMP003",
+            "category": "CONSULTATION",
+            "claimed_amount": 7500.0,
+            "documents": [
+              "F015",
+              "F016"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "DOCUMENT_VERIFICATION",
+          "status": "PASSED",
+          "summary": "All required documents present (a doctor's prescription, a hospital bill), readable, and for the same patient",
+          "reason_codes": [],
+          "details": {
+            "required": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ],
+            "uploaded": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "EXTRACTION",
+          "status": "PASSED",
+          "summary": "Extracted 2 document(s) via pre-extracted content; lowest field confidence 1.00",
+          "reason_codes": [],
+          "details": {
+            "source": "pre-extracted content",
+            "documents": [
+              {
+                "type": "PRESCRIPTION",
+                "patient": "",
+                "total": 0.0,
+                "confidence": 1.0,
+                "unreadable": false
+              },
+              {
+                "type": "HOSPITAL_BILL",
+                "patient": "",
+                "total": 7500.0,
+                "confidence": 1.0,
+                "unreadable": false
+              }
+            ]
+          },
+          "confidence_delta": -0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Submission sanity passed (\u20b97500 \u2265 \u20b9500 minimum)",
+          "reason_codes": [],
+          "details": {
+            "claimed_amount": 7500.0,
+            "minimum_claim_amount": 500.0,
+            "deadline_days": 30
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No condition-specific waiting period applies",
+          "reason_codes": [],
+          "details": {
+            "member_join_date": "2024-04-01",
+            "treatment_date": "2024-10-20",
+            "matched_condition": null,
+            "waiting_period_days": 30,
+            "eligible_from": "2024-05-01"
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No whole-claim exclusion matched",
+          "reason_codes": [],
+          "details": {
+            "matched_exclusion": null,
+            "scanned_keywords": [
+              "obesity",
+              "infertility",
+              "cosmetic",
+              "substance abuse",
+              "experimental",
+              "supplements",
+              "self-inflicted"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No pre-authorisation required for this claim",
+          "reason_codes": [],
+          "details": {
+            "threshold": 0.0,
+            "trigger_test": null,
+            "claimed_amount": 7500.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "All 2 line items covered",
+          "reason_codes": [],
+          "details": {
+            "covered_subtotal": 7500.0,
+            "line_items": [
+              {
+                "description": "Consultation Fee",
+                "claimed_amount": 2000.0,
+                "approved_amount": 2000.0,
+                "covered": true,
+                "reason_code": null,
+                "reason": ""
+              },
+              {
+                "description": "Medicines",
+                "claimed_amount": 5500.0,
+                "approved_amount": 5500.0,
+                "covered": true,
+                "reason_code": null,
+                "reason": ""
+              }
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "FAILED",
+          "summary": "Covered \u20b97500 exceeds the applicable limit of \u20b95000 for consultation",
+          "reason_codes": [
+            "PER_CLAIM_EXCEEDED"
+          ],
+          "details": {
+            "governing_cap": 5000.0,
+            "per_claim_limit": 5000.0,
+            "covered_subtotal": 7500.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "FRAUD_CHECK",
+          "status": "PASSED",
+          "summary": "No fraud signals; within all claim-frequency and value thresholds",
+          "reason_codes": [],
+          "details": {
+            "same_day_count": 1,
+            "same_day_limit": 2,
+            "monthly_count": 1,
+            "monthly_limit": 6,
+            "claimed_amount": 7500.0,
+            "high_value_threshold": 25000.0,
+            "signals": []
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        }
+      ]
+    },
+    {
+      "case_id": "TC009",
+      "passed": true,
+      "expected_decision": "MANUAL_REVIEW",
+      "got_decision": "MANUAL_REVIEW",
+      "approved_amount": 4320.0,
+      "confidence": 0.95,
+      "member_message": "This claim has been routed for manual review due to an unusual pattern: 4 claims on 2024-10-30 (limit 2) \u2014 providers: City Clinic A, City Clinic B, Wellness Center. A claims specialist will review it shortly.",
+      "trace": [
+        {
+          "stage": "INTAKE",
+          "status": "PASSED",
+          "summary": "Received CONSULTATION claim for member EMP008, \u20b94800, 2 document(s)",
+          "reason_codes": [],
+          "details": {
+            "member_id": "EMP008",
+            "category": "CONSULTATION",
+            "claimed_amount": 4800.0,
+            "documents": [
+              "F017",
+              "F018"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "DOCUMENT_VERIFICATION",
+          "status": "PASSED",
+          "summary": "All required documents present (a doctor's prescription, a hospital bill), readable, and for the same patient",
+          "reason_codes": [],
+          "details": {
+            "required": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ],
+            "uploaded": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "EXTRACTION",
+          "status": "PASSED",
+          "summary": "Extracted 2 document(s) via pre-extracted content; lowest field confidence 1.00",
+          "reason_codes": [],
+          "details": {
+            "source": "pre-extracted content",
+            "documents": [
+              {
+                "type": "PRESCRIPTION",
+                "patient": "",
+                "total": 0.0,
+                "confidence": 1.0,
+                "unreadable": false
+              },
+              {
+                "type": "HOSPITAL_BILL",
+                "patient": "",
+                "total": 4800.0,
+                "confidence": 1.0,
+                "unreadable": false
+              }
+            ]
+          },
+          "confidence_delta": -0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Submission sanity passed (\u20b94800 \u2265 \u20b9500 minimum)",
+          "reason_codes": [],
+          "details": {
+            "claimed_amount": 4800.0,
+            "minimum_claim_amount": 500.0,
+            "deadline_days": 30
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No condition-specific waiting period applies",
+          "reason_codes": [],
+          "details": {
+            "member_join_date": "2024-04-01",
+            "treatment_date": "2024-10-30",
+            "matched_condition": null,
+            "waiting_period_days": 30,
+            "eligible_from": "2024-05-01"
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No whole-claim exclusion matched",
+          "reason_codes": [],
+          "details": {
+            "matched_exclusion": null,
+            "scanned_keywords": [
+              "obesity",
+              "infertility",
+              "cosmetic",
+              "substance abuse",
+              "experimental",
+              "supplements",
+              "self-inflicted"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No pre-authorisation required for this claim",
+          "reason_codes": [],
+          "details": {
+            "threshold": 0.0,
+            "trigger_test": null,
+            "claimed_amount": 4800.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No itemisation; whole amount treated as covered",
+          "reason_codes": [],
+          "details": {
+            "covered_subtotal": 4800.0,
+            "line_items": []
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Within applicable limit (\u20b94800 \u2264 \u20b95000)",
+          "reason_codes": [],
+          "details": {
+            "governing_cap": 5000.0,
+            "per_claim_limit": 5000.0,
+            "covered_subtotal": 4800.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Payable after discount/co-pay: \u20b94320",
+          "reason_codes": [
+            "COPAY_APPLIED"
+          ],
+          "details": {
+            "is_network_hospital": false,
+            "discount_percent": 20.0,
+            "copay_percent": 10.0,
+            "calculation_steps": [
+              "Eligible amount: \u20b94800",
+              "Network discount: not applicable (non-network or 0%)",
+              "Co-pay 10%: \u20b94800 \u2192 \u20b94320"
+            ],
+            "final_amount": 4320.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "FRAUD_CHECK",
+          "status": "FLAGGED",
+          "summary": "Fraud signals detected: 4 claims on 2024-10-30 (limit 2) \u2014 providers: City Clinic A, City Clinic B, Wellness Center",
+          "reason_codes": [
+            "SAME_DAY_LIMIT"
+          ],
+          "details": {
+            "same_day_count": 4,
+            "same_day_limit": 2,
+            "monthly_count": 4,
+            "monthly_limit": 6,
+            "claimed_amount": 4800.0,
+            "high_value_threshold": 25000.0,
+            "signals": [
+              "4 claims on 2024-10-30 (limit 2) \u2014 providers: City Clinic A, City Clinic B, Wellness Center"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        }
+      ]
+    },
+    {
+      "case_id": "TC010",
+      "passed": true,
+      "expected_decision": "APPROVED",
+      "got_decision": "APPROVED",
+      "approved_amount": 3240.0,
+      "confidence": 0.95,
+      "member_message": "Approved for \u20b93240.",
+      "trace": [
+        {
+          "stage": "INTAKE",
+          "status": "PASSED",
+          "summary": "Received CONSULTATION claim for member EMP010, \u20b94500, 2 document(s)",
+          "reason_codes": [],
+          "details": {
+            "member_id": "EMP010",
+            "category": "CONSULTATION",
+            "claimed_amount": 4500.0,
+            "documents": [
+              "F019",
+              "F020"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "DOCUMENT_VERIFICATION",
+          "status": "PASSED",
+          "summary": "All required documents present (a doctor's prescription, a hospital bill), readable, and for the same patient",
+          "reason_codes": [],
+          "details": {
+            "required": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ],
+            "uploaded": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "EXTRACTION",
+          "status": "PASSED",
+          "summary": "Extracted 2 document(s) via pre-extracted content; lowest field confidence 1.00",
+          "reason_codes": [],
+          "details": {
+            "source": "pre-extracted content",
+            "documents": [
+              {
+                "type": "PRESCRIPTION",
+                "patient": "Deepak Shah",
+                "total": 0.0,
+                "confidence": 1.0,
+                "unreadable": false
+              },
+              {
+                "type": "HOSPITAL_BILL",
+                "patient": "Deepak Shah",
+                "total": 4500.0,
+                "confidence": 1.0,
+                "unreadable": false
+              }
+            ]
+          },
+          "confidence_delta": -0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Submission sanity passed (\u20b94500 \u2265 \u20b9500 minimum)",
+          "reason_codes": [],
+          "details": {
+            "claimed_amount": 4500.0,
+            "minimum_claim_amount": 500.0,
+            "deadline_days": 30
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No condition-specific waiting period applies",
+          "reason_codes": [],
+          "details": {
+            "member_join_date": "2024-04-01",
+            "treatment_date": "2024-11-03",
+            "matched_condition": null,
+            "waiting_period_days": 30,
+            "eligible_from": "2024-05-01"
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No whole-claim exclusion matched",
+          "reason_codes": [],
+          "details": {
+            "matched_exclusion": null,
+            "scanned_keywords": [
+              "obesity",
+              "infertility",
+              "cosmetic",
+              "substance abuse",
+              "experimental",
+              "supplements",
+              "self-inflicted"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No pre-authorisation required for this claim",
+          "reason_codes": [],
+          "details": {
+            "threshold": 0.0,
+            "trigger_test": null,
+            "claimed_amount": 4500.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "All 2 line items covered",
+          "reason_codes": [],
+          "details": {
+            "covered_subtotal": 4500.0,
+            "line_items": [
+              {
+                "description": "Consultation Fee",
+                "claimed_amount": 1500.0,
+                "approved_amount": 1500.0,
+                "covered": true,
+                "reason_code": null,
+                "reason": ""
+              },
+              {
+                "description": "Medicines",
+                "claimed_amount": 3000.0,
+                "approved_amount": 3000.0,
+                "covered": true,
+                "reason_code": null,
+                "reason": ""
+              }
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Within applicable limit (\u20b94500 \u2264 \u20b95000)",
+          "reason_codes": [],
+          "details": {
+            "governing_cap": 5000.0,
+            "per_claim_limit": 5000.0,
+            "covered_subtotal": 4500.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Payable after discount/co-pay: \u20b93240",
+          "reason_codes": [
+            "NETWORK_DISCOUNT_APPLIED",
+            "COPAY_APPLIED"
+          ],
+          "details": {
+            "is_network_hospital": true,
+            "discount_percent": 20.0,
+            "copay_percent": 10.0,
+            "calculation_steps": [
+              "Eligible amount: \u20b94500",
+              "Network discount 20% (Apollo Hospitals): \u20b94500 \u2192 \u20b93600",
+              "Co-pay 10%: \u20b93600 \u2192 \u20b93240"
+            ],
+            "final_amount": 3240.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "FRAUD_CHECK",
+          "status": "PASSED",
+          "summary": "No fraud signals; within all claim-frequency and value thresholds",
+          "reason_codes": [],
+          "details": {
+            "same_day_count": 1,
+            "same_day_limit": 2,
+            "monthly_count": 1,
+            "monthly_limit": 6,
+            "claimed_amount": 4500.0,
+            "high_value_threshold": 25000.0,
+            "signals": []
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        }
+      ]
+    },
+    {
+      "case_id": "TC011",
+      "passed": true,
+      "expected_decision": "APPROVED",
+      "got_decision": "APPROVED",
+      "approved_amount": 4000.0,
+      "confidence": 0.7,
+      "member_message": "Approved for \u20b94000. Note: part of the automated pipeline did not complete, so this decision is provisional and manual review is recommended.",
+      "trace": [
+        {
+          "stage": "INTAKE",
+          "status": "PASSED",
+          "summary": "Received ALTERNATIVE_MEDICINE claim for member EMP006, \u20b94000, 2 document(s)",
+          "reason_codes": [],
+          "details": {
+            "member_id": "EMP006",
+            "category": "ALTERNATIVE_MEDICINE",
+            "claimed_amount": 4000.0,
+            "documents": [
+              "F021",
+              "F022"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "DOCUMENT_VERIFICATION",
+          "status": "PASSED",
+          "summary": "All required documents present (a doctor's prescription, a hospital bill), readable, and for the same patient",
+          "reason_codes": [],
+          "details": {
+            "required": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ],
+            "uploaded": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "EXTRACTION",
+          "status": "DEGRADED",
+          "summary": "EXTRACTION failed and was skipped: injected failure in EXTRACTION",
+          "reason_codes": [
+            "COMPONENT_FAILED"
+          ],
+          "details": {
+            "error": "injected failure in EXTRACTION",
+            "error_type": "_StageFailure"
+          },
+          "confidence_delta": -0.25,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Submission sanity passed (\u20b94000 \u2265 \u20b9500 minimum)",
+          "reason_codes": [],
+          "details": {
+            "claimed_amount": 4000.0,
+            "minimum_claim_amount": 500.0,
+            "deadline_days": 30
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No condition-specific waiting period applies",
+          "reason_codes": [],
+          "details": {
+            "member_join_date": "2024-04-01",
+            "treatment_date": "2024-10-28",
+            "matched_condition": null,
+            "waiting_period_days": 30,
+            "eligible_from": "2024-05-01"
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No whole-claim exclusion matched",
+          "reason_codes": [],
+          "details": {
+            "matched_exclusion": null,
+            "scanned_keywords": [
+              "obesity",
+              "infertility",
+              "cosmetic",
+              "substance abuse",
+              "experimental",
+              "supplements",
+              "self-inflicted"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No pre-authorisation required for this claim",
+          "reason_codes": [],
+          "details": {
+            "threshold": 0.0,
+            "trigger_test": null,
+            "claimed_amount": 4000.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "All 2 line items covered",
+          "reason_codes": [],
+          "details": {
+            "covered_subtotal": 4000.0,
+            "line_items": [
+              {
+                "description": "Panchakarma Therapy (5 sessions)",
+                "claimed_amount": 3000.0,
+                "approved_amount": 3000.0,
+                "covered": true,
+                "reason_code": null,
+                "reason": ""
+              },
+              {
+                "description": "Consultation",
+                "claimed_amount": 1000.0,
+                "approved_amount": 1000.0,
+                "covered": true,
+                "reason_code": null,
+                "reason": ""
+              }
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Within applicable limit (\u20b94000 \u2264 \u20b98000)",
+          "reason_codes": [],
+          "details": {
+            "governing_cap": 8000.0,
+            "per_claim_limit": 5000.0,
+            "covered_subtotal": 4000.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Payable after discount/co-pay: \u20b94000",
+          "reason_codes": [],
+          "details": {
+            "is_network_hospital": false,
+            "discount_percent": 0.0,
+            "copay_percent": 0.0,
+            "calculation_steps": [
+              "Eligible amount: \u20b94000",
+              "Network discount: not applicable (non-network or 0%)",
+              "Co-pay: 0%"
+            ],
+            "final_amount": 4000.0
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "FRAUD_CHECK",
+          "status": "PASSED",
+          "summary": "No fraud signals; within all claim-frequency and value thresholds",
+          "reason_codes": [],
+          "details": {
+            "same_day_count": 1,
+            "same_day_limit": 2,
+            "monthly_count": 1,
+            "monthly_limit": 6,
+            "claimed_amount": 4000.0,
+            "high_value_threshold": 25000.0,
+            "signals": []
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        }
+      ]
+    },
+    {
+      "case_id": "TC012",
+      "passed": true,
+      "expected_decision": "REJECTED",
+      "got_decision": "REJECTED",
+      "approved_amount": 0.0,
+      "confidence": 0.95,
+      "member_message": "The treatment claimed is explicitly excluded under this policy and cannot be reimbursed.",
+      "trace": [
+        {
+          "stage": "INTAKE",
+          "status": "PASSED",
+          "summary": "Received CONSULTATION claim for member EMP009, \u20b98000, 2 document(s)",
+          "reason_codes": [],
+          "details": {
+            "member_id": "EMP009",
+            "category": "CONSULTATION",
+            "claimed_amount": 8000.0,
+            "documents": [
+              "F023",
+              "F024"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "DOCUMENT_VERIFICATION",
+          "status": "PASSED",
+          "summary": "All required documents present (a doctor's prescription, a hospital bill), readable, and for the same patient",
+          "reason_codes": [],
+          "details": {
+            "required": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ],
+            "uploaded": [
+              "PRESCRIPTION",
+              "HOSPITAL_BILL"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "EXTRACTION",
+          "status": "PASSED",
+          "summary": "Extracted 2 document(s) via pre-extracted content; lowest field confidence 1.00",
+          "reason_codes": [],
+          "details": {
+            "source": "pre-extracted content",
+            "documents": [
+              {
+                "type": "PRESCRIPTION",
+                "patient": "",
+                "total": 0.0,
+                "confidence": 1.0,
+                "unreadable": false
+              },
+              {
+                "type": "HOSPITAL_BILL",
+                "patient": "",
+                "total": 8000.0,
+                "confidence": 1.0,
+                "unreadable": false
+              }
+            ]
+          },
+          "confidence_delta": -0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "Submission sanity passed (\u20b98000 \u2265 \u20b9500 minimum)",
+          "reason_codes": [],
+          "details": {
+            "claimed_amount": 8000.0,
+            "minimum_claim_amount": 500.0,
+            "deadline_days": 30
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "PASSED",
+          "summary": "No condition-specific waiting period applies",
+          "reason_codes": [],
+          "details": {
+            "member_join_date": "2024-04-01",
+            "treatment_date": "2024-10-18",
+            "matched_condition": null,
+            "waiting_period_days": 30,
+            "eligible_from": "2024-05-01"
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "POLICY_DECISION",
+          "status": "FAILED",
+          "summary": "Treatment matches policy exclusion: obesity",
+          "reason_codes": [
+            "EXCLUDED_CONDITION"
+          ],
+          "details": {
+            "matched_exclusion": "obesity",
+            "scanned_keywords": [
+              "obesity",
+              "infertility",
+              "cosmetic",
+              "substance abuse",
+              "experimental",
+              "supplements",
+              "self-inflicted"
+            ]
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        },
+        {
+          "stage": "FRAUD_CHECK",
+          "status": "PASSED",
+          "summary": "No fraud signals; within all claim-frequency and value thresholds",
+          "reason_codes": [],
+          "details": {
+            "same_day_count": 1,
+            "same_day_limit": 2,
+            "monthly_count": 1,
+            "monthly_limit": 6,
+            "claimed_amount": 8000.0,
+            "high_value_threshold": 25000.0,
+            "signals": []
+          },
+          "confidence_delta": 0.0,
+          "duration_ms": 0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claims adjudication console</title>
+<style>
+  :root {
+    --bg: #fafaf8; --surface: #fff; --ink: #1c1c1a; --muted: #6b6b66;
+    --line: #e6e5e0; --accent: #2f5d50;
+    --green-bg: #e8f3ee; --green-fg: #1f6b54;
+    --amber-bg: #fdf2dc; --amber-fg: #8a5a06;
+    --red-bg: #fbeaea; --red-fg: #a32d2d;
+    --blue-bg: #e9f1fb; --blue-fg: #1f5aa3;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    padding: 18px 28px; border-bottom: 1px solid var(--line);
+    background: var(--surface); display: flex; align-items: baseline; gap: 12px;
+  }
+  header h1 { font-size: 17px; font-weight: 600; margin: 0; }
+  header .sub { color: var(--muted); font-size: 13px; }
+  header .key { margin-left: auto; font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+  .key.on  { background: var(--green-bg); color: var(--green-fg); }
+  .key.off { background: var(--amber-bg); color: var(--amber-fg); }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px; display: grid;
+          grid-template-columns: 380px 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } }
+
+  .card { background: var(--surface); border: 1px solid var(--line);
+          border-radius: 12px; padding: 20px; }
+
+  .tabs { display: flex; gap: 4px; background: #f0efe9; padding: 4px;
+          border-radius: 10px; margin-bottom: 20px; }
+  .tab { flex: 1; padding: 8px; text-align: center; font-size: 13px; font-weight: 600;
+         border-radius: 7px; cursor: pointer; color: var(--muted); border: 0; background: transparent; }
+  .tab.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+
+  label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 5px; }
+  select, input[type=text], input[type=number], input[type=date] {
+    width: 100%; padding: 9px 11px; border: 1px solid var(--line);
+    border-radius: 8px; font-size: 14px; background: #fff; color: var(--ink);
+  }
+  select:focus, input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  button.primary {
+    margin-top: 18px; width: 100%; padding: 11px; border: 0; border-radius: 8px;
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  button.primary:hover { background: #264b40; }
+  button.primary:disabled { background: #b8c4bf; cursor: not-allowed; }
+
+  .drop {
+    margin-top: 6px; border: 1.5px dashed #cfcec6; border-radius: 10px;
+    padding: 22px 14px; text-align: center; color: var(--muted); font-size: 13px;
+    cursor: pointer; transition: border-color .15s, background .15s;
+  }
+  .drop:hover, .drop.over { border-color: var(--accent); background: #f3f7f5; }
+  .drop input { display: none; }
+  .files { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .file {
+    display: flex; align-items: center; gap: 10px; padding: 8px;
+    border: 1px solid var(--line); border-radius: 8px; font-size: 13px;
+  }
+  .file img { width: 38px; height: 38px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); }
+  .file .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .file .rm { color: var(--red-fg); cursor: pointer; font-weight: 600; border: 0; background: none; font-size: 16px; padding: 0 4px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+
+  .empty { color: var(--muted); font-size: 14px; padding: 40px 8px; text-align: center; }
+  .verdict { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
+  .badge { font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 8px; }
+  .b-APPROVED { background: var(--green-bg); color: var(--green-fg); }
+  .b-PARTIAL  { background: var(--amber-bg); color: var(--amber-fg); }
+  .b-REJECTED { background: var(--red-bg); color: var(--red-fg); }
+  .b-MANUAL_REVIEW { background: var(--blue-bg); color: var(--blue-fg); }
+  .b-HALTED { background: #ececec; color: #555; }
+  .meta { color: var(--muted); font-size: 13px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+  .stat { background: #f7f6f1; border-radius: 8px; padding: 12px 14px; }
+  .stat .l { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .stat .v { font-size: 20px; font-weight: 600; }
+  .stat .v.pos { color: var(--green-fg); }
+
+  .msg { background: #f7f6f1; border-left: 3px solid var(--accent); padding: 12px 14px;
+         border-radius: 0 8px 8px 0; font-size: 14px; margin-bottom: 22px; }
+
+  .tl-title { font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 0 14px; }
+  .step { position: relative; padding: 0 0 16px 24px; border-left: 1px solid var(--line); margin-left: 7px; }
+  .step:last-child { border-left: 0; }
+  .dot { position: absolute; left: -7px; top: 2px; width: 14px; height: 14px;
+         border-radius: 50%; display: grid; place-items: center; font-size: 9px; color: #fff; }
+  .d-PASSED { background: #3a9b78; } .d-FAILED { background: #c44; }
+  .d-DEGRADED { background: #c98a1a; } .d-FLAGGED { background: #2f6fb3; }
+  .step .s-stage { font-size: 11px; color: var(--muted); text-transform: lowercase; letter-spacing: .02em; }
+  .step .s-sum { font-size: 13px; color: #3d3d39; margin-top: 2px; }
+  .calc { font-family: var(--mono); font-size: 12px; color: var(--muted); background: #f7f6f1;
+          border-radius: 8px; padding: 10px 12px; margin-top: 8px; white-space: pre-line; line-height: 1.7; }
+  .li { font-size: 13px; margin-top: 6px; display: flex; justify-content: space-between; gap: 12px; }
+  .li .x { color: var(--red-fg); } .li .ok { color: var(--green-fg); }
+  .extract { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .extract b { color: var(--ink); font-weight: 600; }
+  .spinner { color: var(--muted); font-size: 14px; padding: 30px; text-align: center; }
+  .spinner .s2 { font-size: 12px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Claims adjudication console</h1>
+  <span class="sub">Plum · group health · automated OPD claims</span>
+  <span class="key" id="keystatus">checking…</span>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" id="tabFile">File a claim</button>
+      <button class="tab" id="tabTest">Replay test case</button>
+    </div>
+
+    <div id="paneFile">
+      <label for="member">Member ID</label>
+      <input id="member" type="text" value="EMP001" list="memberList">
+      <datalist id="memberList">
+        <option value="EMP001">Rajesh Kumar</option>
+        <option value="EMP002">Priya Singh</option>
+        <option value="EMP003">Amit Verma</option>
+        <option value="EMP004">Sneha Reddy</option>
+        <option value="EMP005">Vikram Joshi</option>
+        <option value="EMP007">Suresh Patil</option>
+        <option value="EMP009">Anita Desai</option>
+        <option value="EMP010">Deepak Shah</option>
+      </datalist>
+
+      <div class="row">
+        <div>
+          <label for="cat">Category</label>
+          <select id="cat">
+            <option>CONSULTATION</option><option>DIAGNOSTIC</option>
+            <option>PHARMACY</option><option>DENTAL</option>
+            <option>VISION</option><option>ALTERNATIVE_MEDICINE</option>
+          </select>
+        </div>
+        <div>
+          <label for="amount">Claimed (Rs)</label>
+          <input id="amount" type="number" value="1500">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="date">Treatment date</label>
+          <input id="date" type="date" value="2024-11-01">
+        </div>
+        <div>
+          <label for="hospital">Hospital (optional)</label>
+          <input id="hospital" type="text" placeholder="e.g. Apollo Hospitals">
+        </div>
+      </div>
+
+      <label>Documents</label>
+      <div class="drop" id="drop">
+        <input type="file" id="fileInput" accept="image/*" multiple>
+        <div id="dropText">Drop document photos here, or click to browse<br>
+          <span style="font-size:12px">prescription, bill, lab report &mdash; JPG or PNG</span></div>
+      </div>
+      <div class="files" id="fileList"></div>
+
+      <button class="primary" id="submitClaim">Submit claim</button>
+      <div class="hint" id="fileHint">Your documents are read by Gemini to extract the
+        details, then the claim is adjudicated against the policy. The patient name on each
+        document is checked against the member on the claim.</div>
+    </div>
+
+    <div id="paneTest" style="display:none">
+      <label for="caseSel">Test case</label>
+      <select id="caseSel"><option value="">&mdash; choose a fixture (TC001&ndash;TC012) &mdash;</option></select>
+      <div class="hint" id="caseDesc"></div>
+      <button class="primary" id="runCaseBtn" disabled>Run test case</button>
+      <div class="hint">Replays a built-in scenario with pre-extracted documents &mdash; useful for
+        the demo and for exercising every decision path without uploading files.</div>
+    </div>
+  </div>
+
+  <div class="card" id="result">
+    <div class="empty">File a claim or replay a test case to see the decision and full trace.</div>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+let CASES = {};
+let uploads = [];
+let geminiOn = false;
+
+async function loadKey() {
+  try {
+    const h = await (await fetch('/api/health')).json();
+    geminiOn = !!h.gemini_configured;
+    const el = $('#keystatus');
+    el.textContent = geminiOn ? 'Gemini: connected' : 'Gemini: not configured';
+    el.className = 'key ' + (geminiOn ? 'on' : 'off');
+    if (!geminiOn) $('#fileHint').innerHTML =
+      'No Gemini key is configured on the server, so uploaded images cannot be read. ' +
+      'Set GEMINI_API and restart, or use the Replay test case tab.';
+  } catch { $('#keystatus').textContent = ''; }
+}
+async function loadCases() {
+  const list = await (await fetch('/api/test-cases')).json();
+  const sel = $('#caseSel');
+  list.forEach(c => {
+    CASES[c.case_id] = c;
+    const o = document.createElement('option');
+    o.value = c.case_id; o.textContent = c.case_id + ' \u2014 ' + c.case_name;
+    sel.appendChild(o);
+  });
+}
+
+$('#tabFile').addEventListener('click', () => switchTab('file'));
+$('#tabTest').addEventListener('click', () => switchTab('test'));
+function switchTab(which) {
+  const f = which === 'file';
+  $('#tabFile').classList.toggle('active', f);
+  $('#tabTest').classList.toggle('active', !f);
+  $('#paneFile').style.display = f ? '' : 'none';
+  $('#paneTest').style.display = f ? 'none' : '';
+}
+
+const drop = $('#drop'), fileInput = $('#fileInput');
+drop.addEventListener('click', () => fileInput.click());
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+drop.addEventListener('drop', e => {
+  e.preventDefault(); drop.classList.remove('over');
+  addFiles(e.dataTransfer.files);
+});
+fileInput.addEventListener('change', e => addFiles(e.target.files));
+
+async function addFiles(fileList) {
+  for (const f of fileList) {
+    if (!f.type.startsWith('image/')) continue;
+    const b64 = await toBase64(f);
+    uploads.push({
+      file_id: 'U' + Date.now() + Math.floor(Math.random()*1000),
+      file_name: f.name, image_b64: b64, mime_type: f.type, _preview: URL.createObjectURL(f)
+    });
+  }
+  renderFiles();
+}
+function toBase64(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result.split(',')[1]);
+    r.onerror = rej; r.readAsDataURL(file);
+  });
+}
+function renderFiles() {
+  $('#fileList').innerHTML = uploads.map((u, i) =>
+    '<div class="file"><img src="' + u._preview + '" alt="">' +
+    '<span class="nm">' + escapeHtml(u.file_name) + '</span>' +
+    '<button class="rm" data-i="' + i + '" title="Remove">\u00d7</button></div>').join('');
+  document.querySelectorAll('.rm').forEach(b =>
+    b.addEventListener('click', () => { uploads.splice(+b.dataset.i, 1); renderFiles(); }));
+}
+
+$('#submitClaim').addEventListener('click', async () => {
+  if (uploads.length === 0) { alert('Add at least one document image.'); return; }
+  showSpinner(geminiOn ? 'Reading your documents with Gemini...' : 'Processing...');
+  const body = {
+    member_id: $('#member').value.trim(), policy_id: 'PLUM_GHI_2024',
+    claim_category: $('#cat').value, treatment_date: $('#date').value,
+    claimed_amount: Number($('#amount').value), hospital_name: $('#hospital').value.trim(),
+    documents: uploads.map(u => ({file_id:u.file_id, file_name:u.file_name, image_b64:u.image_b64, mime_type:u.mime_type}))
+  };
+  try {
+    const r = await fetch('/api/claims', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
+    });
+    if (!r.ok) { renderError(await r.json()); return; }
+    render(await r.json());
+  } catch (err) { renderError({error: 'Request failed', detail: String(err)}); }
+});
+
+$('#caseSel').addEventListener('change', e => {
+  const c = CASES[e.target.value];
+  $('#caseDesc').textContent = c ? c.description : '';
+  $('#runCaseBtn').disabled = !c;
+});
+$('#runCaseBtn').addEventListener('click', async () => {
+  const id = $('#caseSel').value; if (!id) return;
+  showSpinner('Running ' + id + '...');
+  const r = await fetch('/api/claims/run-case', {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({case_id: id})
+  });
+  render(await r.json());
+});
+
+function showSpinner(msg) {
+  $('#result').innerHTML = '<div class="spinner">' + escapeHtml(msg||'Adjudicating...') +
+    '<div class="s2">running the pipeline: verify \u2192 extract \u2192 adjudicate \u2192 fraud</div></div>';
+}
+function renderError(e) {
+  $('#result').innerHTML = '<div class="msg" style="border-color:var(--red-fg)">' +
+    '<b>Could not process the claim.</b><br>' + escapeHtml(e.detail || e.error || 'Unknown error') + '</div>';
+}
+const tick = {PASSED: '\u2713', FAILED: '\u2715', DEGRADED: '!', FLAGGED: '\u2691'};
+
+function render(res) {
+  const halted = res.halted_at_gate;
+  const decision = res.decision || (halted ? 'HALTED' : 'MANUAL_REVIEW');
+  const label = halted ? 'Stopped \u2014 action needed' : decision.replace('_', ' ');
+
+  let h = '<div class="verdict"><span class="badge b-' + decision + '">' + label + '</span>' +
+    '<span class="meta">' + (res.claim_id || '') + '</span>' +
+    '<span class="meta" style="margin-left:auto">confidence <b style="color:var(--ink)">' +
+    (res.confidence ?? 0).toFixed(2) + '</b></span></div>';
+
+  if (!halted) {
+    h += '<div class="stats">' +
+      '<div class="stat"><div class="l">Claimed</div><div class="v">Rs ' + fmt(res.claimed_amount) + '</div></div>' +
+      '<div class="stat"><div class="l">Approved</div><div class="v ' + (res.approved_amount>0?'pos':'') + '">Rs ' + fmt(res.approved_amount) + '</div></div>' +
+      '<div class="stat"><div class="l">Decision</div><div class="v" style="font-size:15px">' + label + '</div></div></div>';
+  }
+  if (res.member_message) h += '<div class="msg">' + escapeHtml(res.member_message) + '</div>';
+
+  h += '<div class="tl-title">Decision trace</div>';
+  (res.trace || []).forEach(t => {
+    h += '<div class="step"><span class="dot d-' + t.status + '">' + (tick[t.status]||'') + '</span>' +
+      '<div class="s-stage">' + t.stage.replace(/_/g,' ').toLowerCase() + '</div>' +
+      '<div class="s-sum">' + escapeHtml(t.summary) + '</div>';
+
+    if (t.stage === 'EXTRACTION' && t.details && t.details.documents) {
+      t.details.documents.forEach(d => {
+        const bits = [];
+        if (d.type) bits.push('<b>' + d.type + '</b>');
+        if (d.patient) bits.push(escapeHtml(d.patient));
+        if (d.total) bits.push('Rs ' + fmt(d.total));
+        bits.push('conf ' + (d.confidence ?? 0).toFixed(2));
+        h += '<div class="extract">\u00b7 ' + bits.join(' \u00b7 ') +
+          (d.unreadable ? ' \u00b7 <span style="color:var(--red-fg)">unreadable</span>' : '') + '</div>';
+      });
+    }
+    const steps = t.details && t.details.calculation_steps;
+    if (steps) h += '<div class="calc">' + steps.map(escapeHtml).join('\n') + '</div>';
+    const items = t.details && t.details.line_items;
+    if (items) items.forEach(li => {
+      h += '<div class="li"><span>' + escapeHtml(li.description) + '</span>' +
+        '<span class="' + (li.covered?'ok':'x') + '">' +
+        (li.covered ? 'Rs ' + fmt(li.approved_amount) : 'excluded') + '</span></div>';
+    });
+    h += '</div>';
+  });
+  $('#result').innerHTML = h;
+}
+
+function fmt(n) { return Number(n||0).toLocaleString('en-IN'); }
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+loadKey(); loadCases();
+</script>
+</body>
+</html>
